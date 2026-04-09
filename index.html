@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMonkey Play</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sky-200': '#bae6fd',
+                        'sky-300': '#7dd3fc',
+                        'grass-green': '#4ade80',
+                        'sunny-yellow': '#fde047'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- React and ReactDOM (UMD versions for browser) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+    <!-- Babel Standalone (untuk compile JSX secara otomatis di browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Load Komponen Game (secara berurutan) -->
+    <script type="text/babel" src="LevelGuard.js"></script>
+    <script type="text/babel" src="GameCanvas.js"></script>
+    <script type="text/babel" src="App.js"></script>
+
+    <!-- Mount React App -->
+    <script type="text/babel">
+        // Tunggu sampai semua komponen selesai di-load oleh Babel
+        const checkAppLoaded = setInterval(() => {
+            if (typeof App !== 'undefined' && typeof GameCanvas !== 'undefined' && typeof LevelGuard !== 'undefined') {
+                clearInterval(checkAppLoaded);
+                const root = ReactDOM.createRoot(document.getElementById('root'));
+                root.render(<App />);
+            }
+        }, 50);
+    </script>
+</body>
+</html>
